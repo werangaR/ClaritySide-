@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClaritySide — Context-Aware Document Explainer</title>
+  <title>ClaritySide v2.1 — Context-Aware Document Explainer</title>
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -84,28 +84,30 @@
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- Top Header Bar -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
       
       <!-- Brand / Title -->
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg font-bold tracking-tight text-slate-900">ClaritySide</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
-              AI Explainer
-            </span>
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
           </div>
-          <p class="text-xs text-slate-500">Highlight any text for an accurate, context-grounded explanation</p>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg font-bold tracking-tight text-slate-900">ClaritySide</h1>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                v2.1
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">Highlight any text for an accurate, context-grounded explanation</p>
+          </div>
         </div>
       </div>
 
-      <!-- Controls: Language & Reading Level -->
+      <!-- Controls: Language, Reading Level & API Key -->
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
         
         <!-- Language Selector -->
@@ -155,6 +157,20 @@
           </button>
         </div>
 
+        <!-- API Key Settings Button with Status Dot -->
+        <button
+          id="openApiKeyModalBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-indigo-300 transition-all flex items-center gap-2 shadow-2xs"
+          title="Configure your Gemini API Key for GitHub Pages"
+        >
+          <span id="apiKeyStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-amber-100 shrink-0"></span>
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+          <span id="apiKeyBtnLabel">API Key</span>
+        </button>
+
       </div>
     </div>
   </header>
@@ -163,7 +179,7 @@
   <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6">
 
     <!-- LEFT PANEL: Document Workspace (~60% width on desktop) -->
-    <section class="w-full lg:w-[60%] flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden min-h-[520px] lg:h-[calc(100vh-116px)]">
+    <section class="w-full lg:w-[60%] flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden min-h-[520px] lg:h-[calc(100vh-118px)]">
       
       <!-- Document Toolbar -->
       <div class="px-4 sm:px-5 py-3 border-b border-slate-200/80 bg-slate-50/60 flex flex-wrap items-center justify-between gap-2.5">
@@ -222,7 +238,7 @@
             Load Sample
           </button>
 
-          <!-- Persistent Explain Selected Text Button -->
+          <!-- Persistent Explain Selection Button -->
           <button
             id="toolbarExplainBtn"
             type="button"
@@ -231,7 +247,7 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
-            Explain Selected
+            Explain Selection
           </button>
         </div>
       </div>
@@ -296,7 +312,7 @@
     </section>
 
     <!-- RIGHT PANEL: Side Explainer Panel (~40% width on desktop) -->
-    <aside class="w-full lg:w-[40%] flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden min-h-[420px] lg:h-[calc(100vh-116px)]">
+    <aside class="w-full lg:w-[40%] flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden min-h-[420px] lg:h-[calc(100vh-118px)]">
       
       <!-- Panel Header -->
       <div class="px-5 py-3.5 border-b border-slate-200/80 bg-slate-50/60 flex items-center justify-between">
@@ -338,7 +354,7 @@
         <!-- Loading State -->
         <div id="loadingState" class="hidden space-y-4 py-4">
           <div class="flex items-center gap-3 text-indigo-600">
-            <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
@@ -354,6 +370,74 @@
             <div class="h-3.5 bg-slate-200 rounded-full w-11/12"></div>
             <div class="h-3.5 bg-slate-200 rounded-full w-4/5"></div>
             <div class="h-3.5 bg-slate-200 rounded-full w-5/6"></div>
+          </div>
+        </div>
+
+        <!-- GitHub Pages Missing API Key Card -->
+        <div id="apiKeyRequiredCard" class="hidden rounded-2xl border border-amber-200 bg-amber-50/70 p-5 space-y-3.5">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-amber-900">Gemini API Key Required for GitHub Pages</h3>
+              <p class="text-xs text-amber-800/90 mt-1 leading-relaxed">
+                GitHub Pages is a static host without a built-in API key. Add your free Google Gemini API key to enable explanations. Your key is saved only in your browser's <code class="px-1 py-0.5 bg-amber-100/80 rounded">localStorage</code>.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              id="inlineSetApiKeyBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all shadow-xs"
+            >
+              Set API Key
+            </button>
+            <a
+              href="https://aistudio.google.com/apikey"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-2 rounded-xl text-xs font-medium text-amber-900 bg-amber-100/80 hover:bg-amber-200/70 transition-all"
+            >
+              Get Free Key &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Detailed Error Diagnostic Card -->
+        <div id="errorDiagnosticCard" class="hidden rounded-2xl border border-rose-200 bg-rose-50/70 p-5 space-y-3.5">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 id="errorTitle" class="text-sm font-bold text-rose-900">API Request Failed</h3>
+                <span id="errorStatusBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-200/80 text-rose-900">HTTP 400</span>
+              </div>
+              <p id="errorReason" class="text-xs text-rose-800 mt-1.5 leading-relaxed break-words"></p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              id="errorCheckKeyBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-xs"
+            >
+              Check API Key
+            </button>
+            <button
+              id="errorRetryBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-900 bg-white border border-rose-200 hover:bg-rose-100/60 transition-all"
+            >
+              Retry
+            </button>
           </div>
         </div>
 
@@ -373,10 +457,13 @@
               </svg>
               Context-Grounded
             </span>
+            <span id="badgeModel" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-500">
+              gemini-2.5-flash
+            </span>
           </div>
 
           <!-- Selected Snippet Blockquote -->
-          <blockquote class="pl-3.5 py-2 pr-3 border-l-3 border-indigo-500 bg-slate-50 rounded-r-xl text-xs sm:text-sm text-slate-600 italic leading-relaxed">
+          <blockquote class="pl-3.5 py-2 pr-3 border-l-4 border-indigo-500 bg-slate-50 rounded-r-xl text-xs sm:text-sm text-slate-600 italic leading-relaxed">
             "<span id="quotedSnippet"></span>"
           </blockquote>
 
@@ -400,7 +487,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             Explanation History
-            <span id="historyCount" class="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px]">0</span>
+            <span id="historyCount" class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px]">0</span>
           </span>
           <svg id="historyChevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -416,11 +503,116 @@
     </aside>
   </main>
 
+  <!-- API Key Settings Modal -->
+  <div id="apiKeyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Gemini API Key</h3>
+            <p class="text-[11px] text-slate-500">Required when hosted on GitHub Pages</p>
+          </div>
+        </div>
+        <button
+          id="closeApiKeyModalBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
+          aria-label="Close modal"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 space-y-4">
+        <div class="text-xs text-slate-600 leading-relaxed bg-indigo-50/60 border border-indigo-100 rounded-xl p-3">
+          Need a free key? Create one in seconds at
+          <a
+            href="https://aistudio.google.com/apikey"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-indigo-700 underline hover:text-indigo-800"
+          >Google AI Studio (aistudio.google.com/apikey)</a>.
+        </div>
+
+        <!-- Password Input with Show/Hide Toggle -->
+        <div class="space-y-1.5">
+          <label for="apiKeyInput" class="block text-xs font-semibold text-slate-700">Your Gemini API Key</label>
+          <div class="relative">
+            <input
+              id="apiKeyInput"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="AIzaSy..."
+              class="w-full pl-3.5 pr-16 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 font-mono"
+            />
+            <button
+              id="toggleKeyVisibilityBtn"
+              type="button"
+              class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 transition-colors"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <!-- Test Key Status Box -->
+        <div id="testKeyStatusBox" class="hidden rounded-xl p-3 text-xs leading-relaxed border"></div>
+
+        <!-- Privacy Note -->
+        <p class="text-[11px] text-slate-500 flex items-start gap-1.5 leading-relaxed">
+          <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Your key is stored <strong>only in your browser's localStorage</strong> and is never uploaded to GitHub or shared with anyone else.</span>
+        </p>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <button
+          id="clearApiKeyBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors"
+        >
+          Clear Key
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="testApiKeyBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 transition-all"
+          >
+            Test Key
+          </button>
+          <button
+            id="saveApiKeyBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all shadow-xs"
+          >
+            Save Key
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Floating "Explain This" Button -->
   <button
     id="floatingExplainBtn"
     type="button"
-    class="hidden fixed z-50 px-3.5 py-2 rounded-full bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold shadow-lg shadow-slate-900/20 flex items-center gap-1.5 transition-colors cursor-pointer animate-pop-in"
+    class="hidden fixed z-40 px-3.5 py-2 rounded-full bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold shadow-lg shadow-slate-900/20 flex items-center gap-1.5 transition-colors cursor-pointer animate-pop-in"
   >
     <svg class="w-3.5 h-3.5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
@@ -430,7 +622,6 @@
 
   <!-- Toast Notification Container -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 transition-all">
-    <span id="toastIcon"></span>
     <span id="toastMessage"></span>
   </div>
 
@@ -442,7 +633,11 @@
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    // --- Sample Scientific Document ---
+    // --- Constants ---
+    const STORAGE_KEY_API = 'clarityside_gemini_api_key';
+    const USER_KEY_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
+    const PREVIEW_MODEL = 'gemini-2.5-flash-preview-09-2025';
+
     const SAMPLE_DOCUMENT = `CRISPR-Cas9 is a prokaryotic adaptive immune mechanism that has been repurposed as a precision genome-editing platform in eukaryotic cells. In its native bacterial context, the system captures short fragments of invading bacteriophage DNA and integrates them into the host chromosome as clustered regularly interspaced short palindromic repeats (CRISPR). Upon subsequent infection, these archived sequences are transcribed into guide RNAs that direct the Cas9 endonuclease to cleave complementary viral genomes, thereby neutralizing the pathogen.
 
 When engineered for laboratory or therapeutic applications, a synthetic single-guide RNA (sgRNA) is programmed to match a 20-nucleotide target sequence adjacent to a protospacer adjacent motif (PAM). Once the Cas9-sgRNA ribonucleoprotein complex binds to the target locus, it induces a site-specific double-strand break (DSB) in the DNA duplex. The cell's endogenous repair machinery then resolves this break via one of two primary pathways: non-homologous end joining (NHEJ), which is error-prone and frequently introduces insertions or deletions (indels) that knock out gene function, or homology-directed repair (HDR), which uses an exogenous DNA template to install precise nucleotide substitutions.
@@ -454,6 +649,7 @@ Despite its transformative potential in treating monogenic disorders such as sic
       documentText: SAMPLE_DOCUMENT,
       mode: 'read', // 'read' | 'edit'
       selectedText: '',
+      lastAttemptedSnippet: '',
       language: 'English',
       readingLevel: 'Simple',
       isExplaining: false,
@@ -486,9 +682,18 @@ Despite its transformative potential in treating monogenic disorders such as sic
       emptyState: document.getElementById('emptyState'),
       loadingState: document.getElementById('loadingState'),
       loadingMessage: document.getElementById('loadingMessage'),
+      apiKeyRequiredCard: document.getElementById('apiKeyRequiredCard'),
+      inlineSetApiKeyBtn: document.getElementById('inlineSetApiKeyBtn'),
+      errorDiagnosticCard: document.getElementById('errorDiagnosticCard'),
+      errorTitle: document.getElementById('errorTitle'),
+      errorStatusBadge: document.getElementById('errorStatusBadge'),
+      errorReason: document.getElementById('errorReason'),
+      errorCheckKeyBtn: document.getElementById('errorCheckKeyBtn'),
+      errorRetryBtn: document.getElementById('errorRetryBtn'),
       explanationCard: document.getElementById('explanationCard'),
       badgeLanguage: document.getElementById('badgeLanguage'),
       badgeLevel: document.getElementById('badgeLevel'),
+      badgeModel: document.getElementById('badgeModel'),
       quotedSnippet: document.getElementById('quotedSnippet'),
       explanationOutput: document.getElementById('explanationOutput'),
       copyExplanationBtn: document.getElementById('copyExplanationBtn'),
@@ -499,11 +704,23 @@ Despite its transformative potential in treating monogenic disorders such as sic
       historyCount: document.getElementById('historyCount'),
       historyEmptyMsg: document.getElementById('historyEmptyMsg'),
       historyItems: document.getElementById('historyItems'),
+      // API Key Modal elements
+      openApiKeyModalBtn: document.getElementById('openApiKeyModalBtn'),
+      apiKeyStatusDot: document.getElementById('apiKeyStatusDot'),
+      apiKeyBtnLabel: document.getElementById('apiKeyBtnLabel'),
+      apiKeyModal: document.getElementById('apiKeyModal'),
+      closeApiKeyModalBtn: document.getElementById('closeApiKeyModalBtn'),
+      apiKeyInput: document.getElementById('apiKeyInput'),
+      toggleKeyVisibilityBtn: document.getElementById('toggleKeyVisibilityBtn'),
+      testKeyStatusBox: document.getElementById('testKeyStatusBox'),
+      clearApiKeyBtn: document.getElementById('clearApiKeyBtn'),
+      testApiKeyBtn: document.getElementById('testApiKeyBtn'),
+      saveApiKeyBtn: document.getElementById('saveApiKeyBtn'),
       toast: document.getElementById('toast'),
       toastMessage: document.getElementById('toastMessage'),
     };
 
-    // --- Toast Notification Helper ---
+    // --- Toast Helper ---
     let toastTimeout = null;
     function showToast(message) {
       els.toastMessage.textContent = message;
@@ -511,7 +728,252 @@ Despite its transformative potential in treating monogenic disorders such as sic
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         els.toast.classList.add('hidden');
-      }, 3200);
+      }, 3400);
+    }
+
+    // --- LocalStorage API Key Helpers ---
+    function getSavedApiKey() {
+      try {
+        return (localStorage.getItem(STORAGE_KEY_API) || '').trim();
+      } catch {
+        return '';
+      }
+    }
+
+    function saveApiKeyToStorage(key) {
+      try {
+        const trimmed = key.trim();
+        if (trimmed) {
+          localStorage.setItem(STORAGE_KEY_API, trimmed);
+        } else {
+          localStorage.removeItem(STORAGE_KEY_API);
+        }
+      } catch (e) {
+        console.error('localStorage error:', e);
+      }
+      updateApiKeyStatusUI();
+    }
+
+    function updateApiKeyStatusUI() {
+      const hasKey = Boolean(getSavedApiKey());
+      if (hasKey) {
+        els.apiKeyStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-100 shrink-0';
+        els.apiKeyBtnLabel.textContent = 'API Key Saved';
+      } else {
+        els.apiKeyStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-amber-100 shrink-0';
+        els.apiKeyBtnLabel.textContent = 'API Key';
+      }
+    }
+
+    // --- API Key Modal Controls ---
+    function openApiKeyModal() {
+      els.apiKeyInput.value = getSavedApiKey();
+      els.apiKeyInput.type = 'password';
+      els.toggleKeyVisibilityBtn.textContent = 'Show';
+      els.testKeyStatusBox.classList.add('hidden');
+      els.apiKeyModal.classList.remove('hidden');
+      setTimeout(() => els.apiKeyInput.focus(), 50);
+    }
+
+    function closeApiKeyModal() {
+      els.apiKeyModal.classList.add('hidden');
+    }
+
+    function setTestStatus(type, message) {
+      els.testKeyStatusBox.classList.remove('hidden');
+      if (type === 'loading') {
+        els.testKeyStatusBox.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-slate-50 border-slate-200 text-slate-600';
+      } else if (type === 'success') {
+        els.testKeyStatusBox.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-800 font-medium';
+      } else {
+        els.testKeyStatusBox.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-50 border-rose-200 text-rose-800';
+      }
+      els.testKeyStatusBox.textContent = message;
+    }
+
+    // --- Low-Level Single Model Request ---
+    async function requestGeminiModel(model, apiKey, payload) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      let response;
+      try {
+        response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      } catch (networkErr) {
+        return {
+          ok: false,
+          status: 0,
+          message: `Network/CORS error: ${networkErr.message || 'Could not reach generativelanguage.googleapis.com'}`,
+          model,
+        };
+      }
+
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+
+      if (!response.ok) {
+        const apiMsg = data?.error?.message || response.statusText || 'Unknown API error';
+        return {
+          ok: false,
+          status: response.status,
+          message: apiMsg,
+          model,
+        };
+      }
+
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) {
+        const blockReason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason;
+        return {
+          ok: false,
+          status: response.status,
+          message: blockReason
+            ? `Model returned no text (reason: ${blockReason}).`
+            : 'Model returned an empty response.',
+          model,
+        };
+      }
+
+      return { ok: true, text: text.trim(), model };
+    }
+
+    // --- Test Key Button Handler ---
+    async function testApiKeyConnection() {
+      const keyToTest = els.apiKeyInput.value.trim();
+      if (!keyToTest) {
+        setTestStatus('error', 'Please paste a Gemini API key first before testing.');
+        return;
+      }
+
+      els.testApiKeyBtn.disabled = true;
+      setTestStatus('loading', 'Testing connection to Gemini API...');
+
+      const testPayload = {
+        contents: [{ parts: [{ text: 'Reply with OK.' }] }],
+        generationConfig: { temperature: 0.1 },
+      };
+
+      let lastErr = null;
+      for (const model of USER_KEY_MODELS) {
+        const res = await requestGeminiModel(model, keyToTest, testPayload);
+        if (res.ok) {
+          setTestStatus('success', `Connected successfully (using ${res.model})`);
+          els.testApiKeyBtn.disabled = false;
+          return;
+        }
+        lastErr = res;
+        // If key itself is invalid/unauthorized (400/401/403), stop trying other models
+        if (res.status === 400 || res.status === 401 || res.status === 403) {
+          break;
+        }
+      }
+
+      const statusLabel = lastErr?.status ? `HTTP ${lastErr.status}` : 'Network Error';
+      setTestStatus('error', `Connection failed (${statusLabel}): ${lastErr?.message || 'Unknown error'}`);
+      els.testApiKeyBtn.disabled = false;
+    }
+
+    // --- Dual-Environment Gemini API Call with Fallback ---
+    async function callGeminiWithFallback(selectedSnippet, fullContext, language, level) {
+      const levelGuidance = {
+        Simple:
+          'Explain like I am a curious beginner. Use very simple, everyday words, short sentences, and avoid technical jargon.',
+        Everyday:
+          'Explain clearly in natural, accessible language for a general adult reader. Briefly clarify any necessary terms.',
+        Detailed:
+          'Provide a thorough yet clear explanation that preserves all nuances and technical accuracy while remaining easy to follow.',
+      };
+
+      const systemPrompt = `You are ClaritySide, a precision document explainer.
+Your job is to explain the user's SELECTED TEXT based STRICTLY on the provided DOCUMENT CONTEXT.
+
+STRICT RULES:
+1. 100% Accuracy & Grounding: Base your explanation strictly on the facts and meaning present in the provided document context. Do NOT hallucinate, invent facts, or bring in unrelated external claims.
+2. Target Language: Write the entire explanation naturally and fluently in ${language}.
+3. Reading Level (${level}): ${levelGuidance[level]}
+4. Formatting: Keep the response clean and scannable (1–2 short paragraphs, or brief bullet points if helpful). Do not repeat the full quote verbatim at the start—go straight into the clear explanation.`;
+
+      const userPrompt = `DOCUMENT CONTEXT:
+"""
+${fullContext.slice(0, 12000)}
+"""
+
+SELECTED TEXT TO EXPLAIN:
+"""
+${selectedSnippet}
+"""
+
+Please explain the SELECTED TEXT accurately in ${language} at a "${level}" reading level.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }],
+        },
+        generationConfig: {
+          temperature: 0.2,
+        },
+      };
+
+      const userKey = getSavedApiKey();
+
+      // CASE 1: User has saved a custom API key -> try stable models in order
+      if (userKey) {
+        let lastError = null;
+        for (const model of USER_KEY_MODELS) {
+          const res = await requestGeminiModel(model, userKey, payload);
+          if (res.ok) {
+            return { ok: true, text: res.text, model: res.model };
+          }
+          lastError = res;
+          // Stop immediately on auth/key errors; fallback on 404/429/500/503
+          if (res.status === 401 || res.status === 403) {
+            break;
+          }
+        }
+        return {
+          ok: false,
+          needsKey: false,
+          status: lastError?.status || 0,
+          message: lastError?.message || 'All fallback models failed.',
+          model: lastError?.model || USER_KEY_MODELS[0],
+        };
+      }
+
+      // CASE 2: No user API key saved -> try preview environment empty-key endpoint
+      const previewRes = await requestGeminiModel(PREVIEW_MODEL, '', payload);
+      if (previewRes.ok) {
+        return { ok: true, text: previewRes.text, model: previewRes.model };
+      }
+
+      // On GitHub Pages (no injected key), 400/401/403 or network error -> prompt user to set API key
+      if (
+        previewRes.status === 0 ||
+        previewRes.status === 400 ||
+        previewRes.status === 401 ||
+        previewRes.status === 403
+      ) {
+        return {
+          ok: false,
+          needsKey: true,
+          status: previewRes.status,
+          message: previewRes.message,
+        };
+      }
+
+      return {
+        ok: false,
+        needsKey: false,
+        status: previewRes.status,
+        message: previewRes.message,
+        model: PREVIEW_MODEL,
+      };
     }
 
     // --- Render Document in Read Mode ---
@@ -526,7 +988,6 @@ Despite its transformative potential in treating monogenic disorders such as sic
         return;
       }
 
-      // Split into clean paragraphs
       const paragraphs = text
         .split(/\n\s*\n/)
         .map((p) => p.trim())
@@ -597,7 +1058,6 @@ Despite its transformative potential in treating monogenic disorders such as sic
         return;
       }
 
-      // Ensure selection is inside #readerContent
       const anchorNode = selection.anchorNode;
       const focusNode = selection.focusNode;
       if (
@@ -610,7 +1070,6 @@ Despite its transformative potential in treating monogenic disorders such as sic
 
       state.selectedText = text;
 
-      // Position floating button near selection
       const range = selection.getRangeAt(0);
       const rect = range.getBoundingClientRect();
 
@@ -623,9 +1082,7 @@ Despite its transformative potential in treating monogenic disorders such as sic
       btn.classList.remove('hidden');
 
       const centerX = rect.left + rect.width / 2;
-      // Keep button inside horizontal viewport bounds
       const clampedX = Math.max(70, Math.min(window.innerWidth - 70, centerX));
-      // Place above selection, or below if too close to top header
       const topY = rect.top > 90 ? rect.top - 44 : rect.bottom + 10;
 
       btn.style.left = `${clampedX}px`;
@@ -665,7 +1122,7 @@ Despite its transformative potential in treating monogenic disorders such as sic
         showToast(`Loaded "${file.name}" successfully.`);
       } catch (err) {
         console.error('File load error:', err);
-        showToast('Could not read the file. Please try another document.');
+        showToast(`Could not read "${file.name}": ${err.message || 'Invalid file'}`);
       } finally {
         event.target.value = '';
       }
@@ -674,13 +1131,13 @@ Despite its transformative potential in treating monogenic disorders such as sic
     async function extractTextFromPDF(file) {
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-      let fullText = [];
+      const fullText = [];
 
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const textContent = await page.getTextContent();
         let lastY = null;
-        let pageLines = [];
+        const pageLines = [];
         let currentLine = '';
 
         for (const item of textContent.items) {
@@ -700,79 +1157,6 @@ Despite its transformative potential in treating monogenic disorders such as sic
       return fullText.join('\n\n');
     }
 
-    // --- Gemini API Call with Exponential Backoff ---
-    async function callGeminiAPI(selectedSnippet, fullContext, language, level) {
-      const apiKey = ''; // Provided automatically at runtime
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-      const levelGuidance = {
-        Simple:
-          'Explain like I am a curious beginner. Use very simple, everyday words, short sentences, and avoid technical jargon.',
-        Everyday:
-          'Explain clearly in natural, accessible language for a general adult reader. Briefly clarify any necessary terms.',
-        Detailed:
-          'Provide a thorough yet clear explanation that preserves all nuances and technical accuracy while remaining easy to follow.',
-      };
-
-      const systemPrompt = `You are ClaritySide, a precision document explainer.
-Your job is to explain the user's SELECTED TEXT based STRICTLY on the provided DOCUMENT CONTEXT.
-
-STRICT RULES:
-1. 100% Accuracy & Grounding: Base your explanation strictly on the facts and meaning present in the provided document context. Do NOT hallucinate, invent facts, or bring in unrelated external claims.
-2. Target Language: Write the entire explanation naturally and fluently in ${language}.
-3. Reading Level (${level}): ${levelGuidance[level]}
-4. Formatting: Keep the response clean and scannable (1–2 short paragraphs, or brief bullet points if helpful). Do not repeat the full quote verbatim at the start—go straight into the clear explanation.`;
-
-      const userPrompt = `DOCUMENT CONTEXT:
-"""
-${fullContext.slice(0, 12000)}
-"""
-
-SELECTED TEXT TO EXPLAIN:
-"""
-${selectedSnippet}
-"""
-
-Please explain the SELECTED TEXT accurately in ${language} at a "${level}" reading level.`;
-
-      const payload = {
-        contents: [{ parts: [{ text: userPrompt }] }],
-        systemInstruction: {
-          parts: [{ text: systemPrompt }],
-        },
-      };
-
-      const delays = [1000, 2000, 4000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-
-          if (!response.ok) {
-            if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
-              await new Promise((r) => setTimeout(r, delays[attempt]));
-              continue;
-            }
-            throw new Error(`API error (${response.status})`);
-          }
-
-          const result = await response.json();
-          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error('Empty response from model');
-          return text.trim();
-        } catch (err) {
-          if (attempt < delays.length) {
-            await new Promise((r) => setTimeout(r, delays[attempt]));
-          } else {
-            throw err;
-          }
-        }
-      }
-    }
-
     // --- Format Markdown-lite Explanation to Safe HTML ---
     function formatExplanationHTML(rawText) {
       const escaped = rawText
@@ -780,8 +1164,10 @@ Please explain the SELECTED TEXT accurately in ${language} at a "${level}" readi
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 
-      // Bold **text**
-      const withBold = escaped.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>');
+      const withBold = escaped.replace(
+        /\*\*(.+?)\*\*/g,
+        '<strong class="font-semibold text-slate-900">$1</strong>'
+      );
 
       const lines = withBold.split('\n');
       let html = '';
@@ -815,22 +1201,48 @@ Please explain the SELECTED TEXT accurately in ${language} at a "${level}" readi
       return html;
     }
 
-    // --- Render Active Explanation ---
-    function displayExplanation(entry) {
-      state.currentExplanation = entry;
+    // --- Right Panel State Visibility Helper ---
+    function hideAllRightStates() {
       els.emptyState.classList.add('hidden');
       els.loadingState.classList.add('hidden');
+      els.apiKeyRequiredCard.classList.add('hidden');
+      els.errorDiagnosticCard.classList.add('hidden');
+      els.explanationCard.classList.add('hidden');
+      els.copyExplanationBtn.classList.add('hidden');
+    }
+
+    function displayExplanation(entry) {
+      state.currentExplanation = entry;
+      hideAllRightStates();
       els.explanationCard.classList.remove('hidden');
       els.copyExplanationBtn.classList.remove('hidden');
 
       els.badgeLanguage.textContent = entry.language;
       els.badgeLevel.textContent = entry.level;
+      els.badgeModel.textContent = entry.model || 'gemini';
       els.quotedSnippet.textContent = entry.snippet;
 
-      // Support RTL for Arabic
       const isRTL = entry.language.toLowerCase().includes('arabic');
       els.explanationOutput.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
       els.explanationOutput.innerHTML = formatExplanationHTML(entry.explanation);
+    }
+
+    function displayErrorDiagnostic(status, message) {
+      hideAllRightStates();
+      els.errorDiagnosticCard.classList.remove('hidden');
+
+      if (status === 401 || status === 403 || (status === 400 && /api key/i.test(message))) {
+        els.errorTitle.textContent = 'Invalid or Unauthorized API Key';
+      } else if (status === 429) {
+        els.errorTitle.textContent = 'Rate Limit / Quota Exceeded';
+      } else if (status === 0) {
+        els.errorTitle.textContent = 'Network or CORS Error';
+      } else {
+        els.errorTitle.textContent = 'Gemini API Request Failed';
+      }
+
+      els.errorStatusBadge.textContent = status ? `HTTP ${status}` : 'Network Error';
+      els.errorReason.textContent = message;
     }
 
     // --- Render History List ---
@@ -872,63 +1284,59 @@ Please explain the SELECTED TEXT accurately in ${language} at a "${level}" readi
     }
 
     // --- Trigger Explanation ---
-    async function triggerExplain() {
+    async function triggerExplain(overrideSnippet = null) {
       if (state.isExplaining) return;
 
-      // Check current selection if state.selectedText is empty
-      if (!state.selectedText) {
+      let snippet = overrideSnippet || state.selectedText;
+      if (!snippet) {
         const sel = window.getSelection()?.toString().trim();
-        if (sel) state.selectedText = sel;
+        if (sel) snippet = sel;
       }
 
-      if (!state.selectedText) {
+      if (!snippet) {
         showToast('Please highlight a sentence or phrase in the document first.');
         return;
       }
 
-      const snippet = state.selectedText;
+      state.lastAttemptedSnippet = snippet;
       const language = state.language;
       const level = state.readingLevel;
 
       hideFloatingButton();
       state.isExplaining = true;
 
-      // Show loading UI
-      els.emptyState.classList.add('hidden');
-      els.explanationCard.classList.add('hidden');
-      els.copyExplanationBtn.classList.add('hidden');
+      hideAllRightStates();
       els.loadingMessage.textContent = `Explaining in ${language} (${level})...`;
       els.loadingState.classList.remove('hidden');
 
       try {
-        const explanation = await callGeminiAPI(
+        const res = await callGeminiWithFallback(
           snippet,
           state.documentText,
           language,
           level
         );
 
-        const entry = {
-          snippet,
-          language,
-          level,
-          explanation,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        };
-
-        state.history.unshift(entry);
-        displayExplanation(entry);
-        renderHistory();
-      } catch (err) {
-        console.error('Explanation error:', err);
-        els.loadingState.classList.add('hidden');
-        if (state.currentExplanation) {
-          els.explanationCard.classList.remove('hidden');
-          els.copyExplanationBtn.classList.remove('hidden');
+        if (res.ok) {
+          const entry = {
+            snippet,
+            language,
+            level,
+            model: res.model,
+            explanation: res.text,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          };
+          state.history.unshift(entry);
+          displayExplanation(entry);
+          renderHistory();
+        } else if (res.needsKey) {
+          hideAllRightStates();
+          els.apiKeyRequiredCard.classList.remove('hidden');
         } else {
-          els.emptyState.classList.remove('hidden');
+          displayErrorDiagnostic(res.status, res.message);
         }
-        showToast('Unable to generate explanation right now. Please try again.');
+      } catch (err) {
+        displayErrorDiagnostic(0, err.message || 'Unexpected error while requesting explanation.');
       } finally {
         state.isExplaining = false;
       }
@@ -953,7 +1361,7 @@ Please explain the SELECTED TEXT accurately in ${language} at a "${level}" readi
         setTimeout(() => {
           els.copyBtnText.textContent = 'Copy';
         }, 2000);
-      } catch (err) {
+      } catch {
         showToast('Could not copy text.');
       } finally {
         document.body.removeChild(textarea);
@@ -999,12 +1407,9 @@ Please explain the SELECTED TEXT accurately in ${language} at a "${level}" readi
       showToast('Sample scientific text loaded.');
     });
 
-    els.toolbarExplainBtn.addEventListener('click', triggerExplain);
-    els.floatingExplainBtn.addEventListener('mousedown', (e) => {
-      // Prevent mousedown from clearing the text selection before click fires
-      e.preventDefault();
-    });
-    els.floatingExplainBtn.addEventListener('click', triggerExplain);
+    els.toolbarExplainBtn.addEventListener('click', () => triggerExplain());
+    els.floatingExplainBtn.addEventListener('mousedown', (e) => e.preventDefault());
+    els.floatingExplainBtn.addEventListener('click', () => triggerExplain());
 
     // Selection detection for desktop & touch
     document.addEventListener('mouseup', () => setTimeout(handleSelection, 10));
@@ -1026,8 +1431,45 @@ Please explain the SELECTED TEXT accurately in ${language} at a "${level}" readi
       els.historyChevron.style.transform = state.historyOpen ? 'rotate(180deg)' : 'rotate(0deg)';
     });
 
+    // API Key Modal Listeners
+    els.openApiKeyModalBtn.addEventListener('click', openApiKeyModal);
+    els.inlineSetApiKeyBtn.addEventListener('click', openApiKeyModal);
+    els.errorCheckKeyBtn.addEventListener('click', openApiKeyModal);
+    els.errorRetryBtn.addEventListener('click', () => {
+      if (state.lastAttemptedSnippet) {
+        triggerExplain(state.lastAttemptedSnippet);
+      }
+    });
+    els.closeApiKeyModalBtn.addEventListener('click', closeApiKeyModal);
+    els.apiKeyModal.addEventListener('click', (e) => {
+      if (e.target === els.apiKeyModal) closeApiKeyModal();
+    });
+
+    els.toggleKeyVisibilityBtn.addEventListener('click', () => {
+      const isPassword = els.apiKeyInput.type === 'password';
+      els.apiKeyInput.type = isPassword ? 'text' : 'password';
+      els.toggleKeyVisibilityBtn.textContent = isPassword ? 'Hide' : 'Show';
+    });
+
+    els.testApiKeyBtn.addEventListener('click', testApiKeyConnection);
+
+    els.saveApiKeyBtn.addEventListener('click', () => {
+      const val = els.apiKeyInput.value.trim();
+      saveApiKeyToStorage(val);
+      closeApiKeyModal();
+      showToast(val ? 'Gemini API key saved to browser.' : 'API key cleared.');
+    });
+
+    els.clearApiKeyBtn.addEventListener('click', () => {
+      els.apiKeyInput.value = '';
+      saveApiKeyToStorage('');
+      els.testKeyStatusBox.classList.add('hidden');
+      showToast('Saved API key removed.');
+    });
+
     // --- Initialize App ---
     els.documentTextarea.value = state.documentText;
+    updateApiKeyStatusUI();
     renderReader();
     renderHistory();
   </script>
